@@ -33,10 +33,13 @@ jobs:
           java-version: "17"
           cache: gradle
 
+      # Pinned: pdfrx_engine 0.3.9 does not compile with Dart >= 3.14
+      # (Flutter 3.50+). Bump together with pdfrx.
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: 3.38.10
           cache: true
 
       - name: Compute version
